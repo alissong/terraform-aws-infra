@@ -12,11 +12,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Setup Terraform (required by Terragrunt)
-        uses: hashicorp/setup-terraform@v2
-        with:
-          terraform_version: 1.4.3
-
       - name: Install Terragrunt
         run: |
           TG_VERSION="v0.72.1"
