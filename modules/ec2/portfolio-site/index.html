@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Alisson Souza - DevOps Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+        canvas {
+            position: absolute;
+            display: block;
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 4rem auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.6);
+        }
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid #4fc3f7;
+        }
+        h1, h2 {
+            color: #4fc3f7;
+        }
+        .badges span {
+            background-color: #263238;
+            border-radius: 5px;
+            padding: 0.4em 0.8em;
+            margin: 0.2em;
+            display: inline-block;
+        }
+        .top-banner {
+            text-align: center;
+            font-size: 1.4em;
+            padding: 1rem;
+            color: #00e5ff;
+        }
+        a {
+            color: #81d4fa;
+        }
+    </style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="top-banner">🚀 Deploying greatness to the cloud...</div>
+<div class="container" align="center">
+    <img src="alisson-profile.jpg" alt="Alisson Profile" class="profile-pic">
+    <h1>Alisson Souza</h1>
+    <p>💻 Tech Enthusiast | DevOps & Infra</p>
+    <p><a href="#">GitHub</a> | <a href="#">LinkedIn</a></p>
+    <h2>📖 Sobre Mim</h2>
+    <p>Oi! Sou um nerd apaixonado por tecnologia, games, RPGs e música. Com mais de 10 anos de experiência na área de tecnologia.
+    Atualmente estou inserido de cabeça no mundo DevOps e aprimorando minhas habilidades como desenvolvedor.</p>
+    <h2>📚 Experiência</h2>
+    <p>Minha jornada na tecnologia me deu uma sólida bagagem em infraestrutura. Adoro automatizar processos e buscar novas
+    soluções para problemas complexos. Como entusiasta das práticas DevOps, estou focado em integração contínua, entrega contínua e
+    otimização de sistemas.</p>
+    <h2>🎯 Hard Skills</h2>
+    <div class="badges">
+        <span>AWS</span><span>Terraform</span><span>Azure</span><span>Google Cloud</span><span>Linux</span>
+        <span>Windows</span><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>Nginx</span>
+        <span>Git</span><span>GitHub</span><span>GitLab</span><span>Ansible</span><span>Python</span><span>Jira</span>
+    </div>
+</div>
+<script>
+    let canvas = document.getElementById('stars'),
+        ctx = canvas.getContext('2d'),
+        stars = 500,
+        colorrange = [0, 60, 240];
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function random(min, max) {
+        if (arguments.length < 2) {
+            max = min;
+            min = 0;
+        }
+        if (min > max) {
+            let hold = max;
+            max = min;
+            min = hold;
+        }
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function drawStar(x, y, radius, color) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, 2 * Math.PI, false);
+        ctx.fillStyle = "hsl(" + color + ", 100%, 88%)";
+        ctx.fill();
+    }
+
+    for (let i = 0; i < stars; i++) {
+        drawStar(Math.random() * canvas.width, Math.random() * canvas.height, Math.random() * 1.5, colorrange[random(0, colorrange.length - 1)]);
+    }
+</script>
+</body>
+</html>
