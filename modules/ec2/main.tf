@@ -33,6 +33,13 @@ resource "aws_iam_role_policy_attachment" "ssm_attach" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
+resource "aws_iam_role_policy_attachment" "ecr_attach" {
+  role       = aws_iam_role.ec2_ssm_role.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+}
+
+}
+
 resource "aws_security_group" "ec2_sg" {
   name        = "${var.instance_name}-sg"
   description = "Allow HTTP only"
@@ -72,13 +79,21 @@ resource "aws_instance" "web" {
   subnet_id              = var.subnet_id
   vpc_security_group_ids = [aws_security_group.ec2_sg.id]
   iam_instance_profile   = aws_iam_instance_profile.ec2_ssm_profile.name
+  #user_data              = file("${path.module}/scripts/user_data.sh")
   user_data = <<-EOF
               #!/bin/bash
+              
+              # Atualiza os pacotes e instala o Docker
               yum update -y
-              amazon-linux-extras enable nginx1 -y
-              yum install -y nginx
-              systemctl enable nginx
-              systemctl start nginx
+              yum install -y docker
+              
+              # Ativa e inicia o serviço do Docker
+              systemctl enable docker
+              systemctl start docker
+              
+              # Adiciona o usuário ec2-user ao grupo docker (opcional, caso vá usar manualmente depois)
+              usermod -aG docker ec2-user
+
               EOF
 
   user_data_replace_on_change = true
