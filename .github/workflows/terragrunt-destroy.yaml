@@ -1,0 +1,56 @@
+name: Terragrunt Destroy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  terragrunt-destroy:
+    name: Terragrunt Destroy with Approval
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Check and remove old Terraform
+        run: |
+          if [ -f "/usr/local/bin/terraform" ]; then
+            sudo rm -f /usr/local/bin/terraform
+          fi
+
+      - name: Install Terraform 1.4.3
+        run: |
+          mkdir -p ~/terraform_install
+          cd ~/terraform_install
+          wget -q https://releases.hashicorp.com/terraform/1.4.3/terraform_1.4.3_linux_amd64.zip
+          unzip -o terraform_1.4.3_linux_amd64.zip
+          sudo mv terraform /usr/local/bin/
+          terraform --version
+
+      - name: Install Terragrunt 0.72.1
+        run: |
+          TG_VERSION="v0.72.1"
+          curl -L -o terragrunt https://github.com/gruntwork-io/terragrunt/releases/download/${TG_VERSION}/terragrunt_linux_amd64
+          chmod +x terragrunt
+          sudo mv terragrunt /usr/local/bin/
+          terragrunt -v
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Manual Approval for Destroy
+        uses: trstringer/manual-approval@v1
+        with:
+          secret: ${{ secrets.GITHUB_TOKEN }}
+          approvers: alissong
+          minimum-approvals: 1
+          issue-title: "Destroy approval required"
+          issue-body: "Please approve the destroy process for the Terragrunt infrastructure."
+
+      - name: Terragrunt Destroy
+        run: |
+          terragrunt run-all destroy -auto-approve --terragrunt-non-interactive --terragrunt-working-dir live/dev
