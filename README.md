@@ -1,104 +1,115 @@
 # terraform-aws-infra
 
-> Infrastructure as Code (IaC) project to deploy a personal portfolio using AWS services and Terraform with Terragrunt.
+🚀 **Modular Terraform + Terragrunt infrastructure**
 
-## 🌐 Overview
+Infraestrutura moderna com VPC, EC2, ALB e Route53 automatizada via GitHub Actions, utilizando:
 
-This project provisions a complete infrastructure to host a static portfolio website on an EC2 instance, fronted by an Application Load Balancer (ALB) with HTTPS using AWS Certificate Manager (ACM). It includes a Route 53 DNS setup with a custom domain.
+- Terraform 1.4.3
+- Terragrunt 0.72.1
+- AWS (Free Tier friendly)
+- GitHub Actions com aprovação manual via issue
 
-## ⚙️ Technologies Used
+---
 
-- **Terraform** & **Terragrunt**
-- **AWS EC2**
-- **Application Load Balancer (ALB)**
-- **Route 53** (DNS zone + alias records)
-- **ACM** (for HTTPS)
-- **SSM** (for SSH-less access to EC2)
-- **Amazon Linux 2023**
-- **GitHub Actions** (for CI/CD - coming soon)
+## 🧱 Arquitetura
 
-## 🌎 Infrastructure Layout
+```
+AWS
+├── VPC (com subnets públicas e privadas)
+│   ├── Internet Gateway
+│   └── Route Tables
+├── EC2 (com SSM, SG e user_data)
+├── ALB (HTTPS via ACM + DNS no Route53)
+└── Route53 (com domínio personalizado)
+```
+
+---
+
+## 📁 Estrutura de pastas
 
 ```
 terraform-aws-infra/
-├── modules/
-│   ├── vpc/
-│   ├── ec2/
-│   └── alb/
-└── live/
-    ├── dev/
-    │   ├── vpc/
-    │   ├── ec2/
-    │   └── alb/
-    └── remote-state/
+├── modules/            # Módulos reutilizáveis (vpc, ec2, alb)
+├── live/
+│   └── dev/            # Ambiente dev com Terragrunt
+│       ├── terragrunt.hcl
+│       ├── vpc/
+│       ├── ec2/
+│       └── alb/
+└── .github/workflows/  # GitHub Actions
 ```
-
-## 🏠 Resources Created
-
-- VPC with public and private subnets
-- EC2 instance with Amazon Linux 2023 and Nginx installed
-- ALB with HTTPS listener and ACM certificate
-- Route53 record pointing to ALB
-- IAM roles for EC2 with SSM permissions
-
-## 🎯 Domain Used
-
-> `dev.paladindevs.com` (custom domain configured in Route 53)
-
-## 🌍 Website Preview
-
-The deployed portfolio features:
-
-- Animated nerdy background
-- Profile photo and description
-- Tech stack using badges
-
-## ✅ Getting Started
-
-### 1. Clone this repo
-```bash
-git clone https://github.com/youruser/terraform-aws-infra.git
-cd terraform-aws-infra
-```
-
-### 2. Configure Backend and Variables
-Ensure you have a bucket and DynamoDB table created for remote state.
-You may use `live/remote-state` for this.
-
-### 3. Deploy infrastructure
-```bash
-cd live/dev/vpc
-terragrunt apply
-
-cd ../ec2
-terragrunt apply
-
-cd ../alb
-terragrunt apply
-```
-
-### 4. Upload Static Site Files
-Your `index.html` and assets should be inside `/usr/share/nginx/html` on the EC2 instance.
-Use `AWS SSM Session Manager` to access the instance.
-
-### 5. Access your portfolio
-Go to `https://dev.paladindevs.com`
-
-## 🚧 CI/CD with GitHub Actions
-GitHub Actions is configured in `.github/workflows/terraform.yml` to automate Terraform plan/apply on `push` to `main`.
-
-> ⚠️ You must configure GitHub Secrets:
-- `AWS_ACCESS_KEY_ID`
-- `AWS_SECRET_ACCESS_KEY`
-
-## 🚫 How to Avoid Charges
-- Shut down EC2 when not in use
-- Use `terragrunt destroy` on `alb`, `ec2`, and `vpc` in that order
-- Monitor free tier usage in AWS Console
-
-## 🎓 License
-MIT License.
 
 ---
-Made with ❤️ by Alisson Souza. Deploying greatness to the cloud 🚀
+
+## 🚀 Deploy via GitHub Actions
+
+### ✅ Workflow único (`terragrunt-deploy.yml`)
+
+- `terraform fmt` e `validate`
+- `terragrunt plan`
+- Aprovação manual via issue
+- `terragrunt apply`
+
+🔗 [Veja a pipeline rodando »](https://github.com/alissong/terraform-aws-infra/actions)
+
+### 📸 Status & Badges
+
+![Terraform](https://img.shields.io/badge/Terraform-1.4.3-blueviolet)
+![Terragrunt](https://img.shields.io/badge/Terragrunt-0.72.1-informational)
+![GitHub Actions](https://github.com/alissong/terraform-aws-infra/actions/workflows/terragrunt-deploy.yml/badge.svg)
+
+---
+
+## 📦 Como usar
+
+```bash
+git clone https://github.com/alissong/terraform-aws-infra.git
+cd terraform-aws-infra/live/dev
+terragrunt run-all apply
+```
+
+### Pré-requisitos
+- Terraform >= 1.4.3
+- Terragrunt >= 0.72.1
+- AWS CLI configurado (`aws configure`)
+
+---
+
+## 🔐 Secrets necessários no GitHub
+
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+- `TF_BUCKET`: Nome do S3 bucket com state
+- `TF_LOCK_TABLE`: Nome da tabela DynamoDB com lock
+
+---
+
+## 💥 Destroy com segurança
+
+Workflow `terragrunt-destroy.yml`:
+- Executa `terragrunt run-all destroy`
+- Inclui etapa de aprovação manual
+
+---
+
+## ✨ Créditos
+
+Criado por [@alissong](https://github.com/alissong) como parte de um projeto de estudos DevOps com infraestrutura moderna, modular, segura e CI/CD completo.
+
+---
+
+## 📸 Screenshots
+
+<img src="docs/assets/pipeline.png" alt="CI/CD" width="700">
+
+<img src="docs/assets/nginx-site.png" alt="Portfolio Page" width="700">
+
+---
+
+## 🧪 Em breve
+
+- Ambiente `stage` e `prod`
+- Deploy de container via ECS ou EKS
+- Monitoramento com CloudWatch e Datadog
+- Dashboard com custos em tempo real
 
