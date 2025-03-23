@@ -3,6 +3,10 @@ name: Terragrunt Destroy
 on:
   workflow_dispatch:
 
+permissions:
+  issues: write
+  contents: read
+
 jobs:
   terragrunt-destroy:
     name: Terragrunt Destroy with Approval
@@ -50,6 +54,8 @@ jobs:
           minimum-approvals: 1
           issue-title: "Destroy approval required"
           issue-body: "Please approve the destroy process for the Terragrunt infrastructure."
+
+          
 
       - name: Terragrunt Destroy
         run: |
