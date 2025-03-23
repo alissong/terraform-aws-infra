@@ -1,4 +1,45 @@
+# Terraform
 .terraform/
 *.tfstate
-*.tfstate.backup
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+terraform.tfvars
+*.tfvars
+
+# Terragrunt
 .terragrunt-cache/
+*.terragrunt-debug.tf
+
+# IDEs e sistemas operacionais
+*.swp
+*.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Arquivos zip e temporários
+*.zip
+*.tar.gz
+*.tmp
+*.bak
+
+# GitHub Actions
+.github/workflows/*.backup.yml
+.github/workflows/*.old.yml
+
+# Node/NPM (caso você adicione scripts ou tenha frontend)
+node_modules/
+
+# Docker
+*.env
+.docker/
+
+# Backup ou arquivos de build locais
+build/
+dist/
+
+# Markdown preview ou editores
+*.sublime-workspace
+*.code-workspace
