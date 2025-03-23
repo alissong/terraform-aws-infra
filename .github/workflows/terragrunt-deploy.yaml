@@ -1,0 +1,49 @@
+name: Terragrunt Deploy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  terragrunt-deploy:
+    name: Terragrunt Deploy Plan & Apply
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Setup Terraform (required by Terragrunt)
+        uses: hashicorp/setup-terraform@v2
+        with:
+          terraform_version: 1.5.7
+
+      - name: Install Terragrunt
+        run: |
+          TG_VERSION="v0.55.4"
+          curl -L -o terragrunt https://github.com/gruntwork-io/terragrunt/releases/download/${TG_VERSION}/terragrunt_linux_amd64
+          chmod +x terragrunt
+          sudo mv terragrunt /usr/local/bin/
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Terragrunt Plan
+        run: |
+          terragrunt run-all plan --terragrunt-non-interactive --terragrunt-working-dir live/dev
+
+      - name: Manual Approval
+        uses: trstringer/manual-approval@v1
+        with:
+          secret: ${{ secrets.GITHUB_TOKEN }}
+          approvers: alissong
+          minimum-approvals: 1
+          issue-title: "Manual approval required for apply"
+          issue-body: "Please approve or deny the Terragrunt apply step."
+
+      - name: Terragrunt Apply
+        run: |
+          terragrunt run-all apply -auto-approve --terragrunt-non-interactive --terragrunt-working-dir live/dev
