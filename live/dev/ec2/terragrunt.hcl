@@ -16,6 +16,7 @@ inputs = {
   zone_id       = "Z03811502H6WRWQBWCZCJ"
 }
 
+
 dependency "vpc" {
   config_path = "../"
 }
