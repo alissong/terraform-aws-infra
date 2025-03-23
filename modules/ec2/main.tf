@@ -38,7 +38,6 @@ resource "aws_iam_role_policy_attachment" "ecr_attach" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
 }
 
-}
 
 resource "aws_security_group" "ec2_sg" {
   name        = "${var.instance_name}-sg"
