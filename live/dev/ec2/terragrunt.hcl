@@ -7,6 +7,10 @@ terraform {
   source = "../../../modules/ec2"
 }
 
+dependency "vpc" {
+  config_path = "../vpc"
+}
+
 inputs = {
   instance_name = "devops-ec2"
   instance_type = "t2.micro"
@@ -17,6 +21,4 @@ inputs = {
 }
 
 
-dependency "vpc" {
-  config_path = "../"
-}
+

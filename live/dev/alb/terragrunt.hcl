@@ -8,11 +8,11 @@ terraform {
 }
 
 locals {
-  alb_enabled = false # ✅ Set to false to disable the ALB
+  alb_enabled = true # ✅ Set to false to disable the ALB
 }
 
 dependency "vpc" {
-  config_path = "../"
+  config_path = "../vpc"
 }
 
 dependency "ec2" {
