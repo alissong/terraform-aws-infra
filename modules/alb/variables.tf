@@ -30,3 +30,9 @@ variable "zone_id" {
 variable "domain_name" {
   type = string
 }
+
+variable "alb_enabled" {
+  description = "Enable or disable ALB resources"
+  type        = bool
+  default     = true
+}

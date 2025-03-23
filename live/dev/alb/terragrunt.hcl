@@ -7,6 +7,10 @@ terraform {
   source = "../../../modules/alb"
 }
 
+locals {
+  alb_enabled = false # ✅ Set to false to disable the ALB
+}
+
 dependency "vpc" {
   config_path = "../"
 }
