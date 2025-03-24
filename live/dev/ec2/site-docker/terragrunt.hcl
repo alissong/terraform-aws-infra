@@ -1,4 +1,3 @@
-
 include {
   path = find_in_parent_folders("root.hcl")
 }
@@ -11,15 +10,16 @@ dependency "vpc" {
   config_path = "../vpc"
 
   mock_outputs = {
-    vpc_id              = "vpc-mock"
-    public_subnet_ids   = ["subnet-mock-a", "subnet-mock-b"]
-    private_subnet_id   = "subnet-mock-private"
+    vpc_id            = "vpc-mock"
+    public_subnet_ids = ["subnet-mock-a", "subnet-mock-b"]
+    private_subnet_id = "subnet-mock-private"
   }
 }
+
 inputs = {
   instance_name = "devops-ec2"
   instance_type = "t2.micro"
-  subnet_id = dependency.vpc.outputs.public_subnet_ids[0]
+  subnet_id     = dependency.vpc.outputs.public_subnet_ids[0]
   vpc_id        = dependency.vpc.outputs.vpc_id
   domain_name   = "dev.paladindevs.com"
   zone_id       = "Z03811502H6WRWQBWCZCJ"

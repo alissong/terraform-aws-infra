@@ -1,4 +1,3 @@
-
 terraform {
   backend "s3" {}
 }
@@ -39,7 +38,6 @@ resource "aws_lb_target_group" "this" {
 
 resource "aws_lb_listener" "https" {
   count             = var.alb_enabled ? 1 : 0
-  #load_balancer_arn = aws_lb.this.arn
   load_balancer_arn = aws_lb.this[count.index].arn
   port              = 443
   protocol          = "HTTPS"
@@ -48,14 +46,12 @@ resource "aws_lb_listener" "https" {
 
   default_action {
     type             = "forward"
-    #target_group_arn = aws_lb_target_group.this.arn
     target_group_arn = aws_lb_target_group.this[count.index].arn
   }
 }
 
 resource "aws_lb_target_group_attachment" "ec2" {
   count            = var.alb_enabled ? 1 : 0
-  #target_group_arn = aws_lb_target_group.this.arn
   target_group_arn = aws_lb_target_group.this[count.index].arn
   target_id        = var.instance_id
   port             = 80
@@ -70,8 +66,6 @@ resource "aws_route53_record" "alb_alias" {
   alias {
     name                   = aws_lb.this[count.index].dns_name
     zone_id                = aws_lb.this[count.index].zone_id
-    #name                   = aws_lb.this.dns_name
-    #zone_id                = aws_lb.this.zone_id
     evaluate_target_health = true
   }
 }

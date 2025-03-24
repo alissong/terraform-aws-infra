@@ -2,7 +2,7 @@
 
 🚀 **Modular Terraform + Terragrunt infrastructure**
 
-Infraestrutura moderna com VPC, EC2, ALB e Route53 automatizada via GitHub Actions, utilizando:
+Infraestrutura moderna com VPC, EC2, ALB, Route53 e ECR automatizada via GitHub Actions, utilizando:
 
 - Terraform 1.4.3
 - Terragrunt 0.72.1
@@ -20,7 +20,8 @@ AWS
 │   └── Route Tables
 ├── EC2 (com SSM, SG e user_data)
 ├── ALB (HTTPS via ACM + DNS no Route53)
-└── Route53 (com domínio personalizado)
+├── Route53 (com domínio personalizado)
+└── ECR (repositório para imagens Docker)
 ```
 
 ---
@@ -29,13 +30,14 @@ AWS
 
 ```
 terraform-aws-infra/
-├── modules/            # Módulos reutilizáveis (vpc, ec2, alb)
+├── modules/            # Módulos reutilizáveis (vpc, ec2, alb, ecr)
 ├── live/
 │   └── dev/            # Ambiente dev com Terragrunt
 │       ├── terragrunt.hcl
 │       ├── vpc/
 │       ├── ec2/
-│       └── alb/
+│       ├── alb/
+│       └── ecr/
 └── .github/workflows/  # GitHub Actions
 ```
 

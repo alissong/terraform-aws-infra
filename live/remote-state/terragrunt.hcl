@@ -1,14 +1,12 @@
-
 include {
   path = find_in_parent_folders("root.hcl")
 }
 
 locals {
-  bucket_name     = "terraform-state-alisson"
-  dynamodb_table  = "terraform-locks-alisson"
-  environment     = "dev"
+  bucket_name    = "terraform-state-alisson"
+  dynamodb_table = "terraform-locks-alisson"
+  environment    = "dev"
 }
-
 
 terraform {
   source = "../../modules/remote_state"
