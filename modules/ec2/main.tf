@@ -94,18 +94,15 @@ resource "aws_instance" "web" {
                 # Instala Git
                 yum install -y git
   
-                # Instala dependências para NVM/Node.js
-                yum install -y gcc-c++ make
+                # Instala Node.js LTS (via NodeSource)
+                curl -fsSL https://rpm.nodesource.com/setup_18.x | bash -
+                yum install -y nodejs
   
-                # Instala NVM (Node Version Manager)
-                su - ec2-user -c "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash"
-  
-                # Carrega NVM e instala Node.js LTS
-                su - ec2-user -c "export NVM_DIR=\\\"\\$HOME/.nvm\\\" && \
-                                  [ -s \\\"\\$NVM_DIR/nvm.sh\\\" ] && \. \\\"\\$NVM_DIR/nvm.sh\\\" && \
-                                  nvm install --lts && \
-                                  nvm use --lts && \
-                                  node -v && npm -v"
+                # Verifica versões
+                node -v
+                npm -v
+                git --version
+                docker --version
   
                 EOF
 
