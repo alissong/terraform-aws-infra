@@ -7,6 +7,11 @@ data "aws_ami" "amazon_linux" {
   most_recent = true
   owners      = ["amazon"]
 
+  #filter {
+  #  name   = "name"
+  #  values = ["al2023-ami-*-x86_64"]
+  #}
+
   filter {
     name   = "name"
     values = ["amzn2-ami-hvm-*-x86_64-gp2"]
@@ -95,14 +100,14 @@ resource "aws_instance" "web" {
                 yum install -y git
   
                 # Instala Node.js LTS (via NodeSource)
-                curl -fsSL https://rpm.nodesource.com/setup_18.x | bash -
-                yum install -y nodejs
-  
-                # Verifica versões
-                node -v
-                npm -v
-                git --version
-                docker --version
+                #curl -fsSL https://rpm.nodesource.com/setup_20.x | bash -
+                #yum install -y nodejs
+  #
+                ## Verifica versões
+                #node -v
+                #npm -v
+                #git --version
+                #docker --version
   
                 EOF
 
