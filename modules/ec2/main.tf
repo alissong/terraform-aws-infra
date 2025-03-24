@@ -80,20 +80,34 @@ resource "aws_instance" "web" {
   iam_instance_profile   = aws_iam_instance_profile.ec2_ssm_profile.name
   #user_data              = file("${path.module}/scripts/user_data.sh")
   user_data = <<-EOF
-              #!/bin/bash
-              
-              # Atualiza os pacotes e instala o Docker
-              yum update -y
-              yum install -y docker
-              
-              # Ativa e inicia o serviço do Docker
-              systemctl enable docker
-              systemctl start docker
-              
-              # Adiciona o usuário ec2-user ao grupo docker (opcional, caso vá usar manualmente depois)
-              usermod -aG docker ec2-user
-
-              EOF
+                #!/bin/bash
+  
+                # Atualiza os pacotes
+                yum update -y
+  
+                # Instala Docker
+                yum install -y docker
+                systemctl enable docker
+                systemctl start docker
+                usermod -aG docker ec2-user
+  
+                # Instala Git
+                yum install -y git
+  
+                # Instala dependências para NVM/Node.js
+                yum install -y gcc-c++ make
+  
+                # Instala NVM (Node Version Manager)
+                su - ec2-user -c "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash"
+  
+                # Carrega NVM e instala Node.js LTS
+                su - ec2-user -c "export NVM_DIR=\\\"\\$HOME/.nvm\\\" && \
+                                  [ -s \\\"\\$NVM_DIR/nvm.sh\\\" ] && \. \\\"\\$NVM_DIR/nvm.sh\\\" && \
+                                  nvm install --lts && \
+                                  nvm use --lts && \
+                                  node -v && npm -v"
+  
+                EOF
 
   user_data_replace_on_change = true
 
