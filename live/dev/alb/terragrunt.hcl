@@ -27,6 +27,13 @@ dependency "ec2" {
   }
 }
 
+#dependencies {
+#  paths = [
+#    "../ec2/site-docker"
+#    # adicionar outros se existirem
+#  ]
+#}
+
 inputs = {
   name              = "devops-alb"
   vpc_id            = dependency.vpc.outputs.vpc_id
