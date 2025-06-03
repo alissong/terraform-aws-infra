@@ -5,7 +5,7 @@ remote_state {
     bucket         = "terraform-state-alisson"
     key            = "${path_relative_to_include()}/terraform.tfstate"
     region         = "us-east-1"
-    dynamodb_table = "terraform-locks"
+    dynamodb_table = "terraform-locks-alisson"
     encrypt        = true
   }
 }
